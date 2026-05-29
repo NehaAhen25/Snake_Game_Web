@@ -3,12 +3,35 @@ import pygame
 from pygame.locals import *
 import random
 import time
+import argparse
 
 # Constants
 SIZE = 40
 BACKGROUND_COLOR = (100, 255, 190)
 SCREEN_WIDTH = 1000
 SCREEN_HEIGHT = 500
+# Level configuration
+MAX_LEVEL = 10
+LEVELS = {
+    1: {"speed": 0.30, "title": "Beginner"},
+    2: {"speed": 0.26, "title": "Easy"},
+    3: {"speed": 0.22, "title": "Normal"},
+    4: {"speed": 0.18, "title": "Hard"},
+    5: {"speed": 0.15, "title": "Expert"},
+    6: {"speed": 0.12, "title": "Master"},
+    7: {"speed": 0.10, "title": "Legend"},
+    8: {"speed": 0.09, "title": "Champion"},
+    9: {"speed": 0.085, "title": "Ultimate"},
+    10: {"speed": 0.08, "title": "Insane"},
+}
+
+# Unlock scores: number of apples eaten required to unlock each level.
+# Interpretation: to complete Level 1 you need 10 apples (unlock Level 2),
+# to complete Level 2 you need 20 apples (unlock Level 3), to complete Level 3
+# you need 30 apples (unlock Level 4), then each subsequent level requires +5 apples.
+LEVEL_UNLOCK_SCORES = {1: 0, 2: 10, 3: 20, 4: 30}
+for lvl in range(5, MAX_LEVEL + 1):
+    LEVEL_UNLOCK_SCORES[lvl] = LEVEL_UNLOCK_SCORES[lvl - 1] + 5
 
 class Apple:
     def __init__(self, parent_screen):
@@ -96,19 +119,31 @@ class snake:
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, start_level: int = 1):
        pygame.init()
        pygame.mixer.init()
 
        self.play_background_music()
        self.surface = pygame.display.set_mode((1000, 500))
 
-       
-    #    self.surface.fill((100, 255, 190))
+       # Initialize level and snake; allow starting at higher levels via CLI
+       self.level = 1
+       self.speed = LEVELS[self.level]["speed"]
+       # default apples eaten is 0 -> length 1
        self.snake = snake(self.surface, 1)
        self.snake.draw()
        self.apple = Apple(self.surface)
        self.apple.draw()
+       # If start_level > 1, set apples eaten so that level matches
+       if start_level and start_level > 1:
+           start_level = min(MAX_LEVEL, start_level)
+           required_apples = LEVEL_UNLOCK_SCORES.get(start_level, 0)
+           # set snake length = apples + 1
+           self.snake = snake(self.surface, required_apples + 1)
+           self.snake.draw()
+           self.update_level()
+       else:
+           self.update_level()
 
     def is_collision(self, x1, y1, x2, y2):
         if x1 >= x2 and x1 < x2 + SIZE:
@@ -148,10 +183,10 @@ class Game:
         if self.is_collision(self.snake.x[0], self.snake.y[0], self.apple.x, self.apple.y):
             sound_path = os.path.join(os.path.dirname(__file__), "resources", "ding.mp3")
             music=pygame.mixer.Sound(sound_path)
-            # pygame.mixer.Sound.set_volume(music, 0.5)
             pygame.mixer.Sound.play(music)
             self.snake.increase_length()
             self.apple.move()
+            self.update_level()
 
 
             # snake coilision
@@ -173,8 +208,26 @@ class Game:
             
     def display_score(self):
         font = pygame.font.SysFont('arial', 30)
-        score = font.render(f'Score: {self.snake.length}', True, (90, 50, 250))
-        self.surface.blit(score, (800, 10))
+        title = self.get_level_title()
+        apples = max(0, self.snake.length - 1)
+        score = font.render(f'Score: {apples}  Level: {self.level} ({title})', True, (90, 50, 250))
+        self.surface.blit(score, (600, 10))
+
+    def get_level_title(self):
+        return LEVELS.get(self.level, {}).get("title", "")
+
+    def update_level(self):
+        # Use apples eaten (snake length - 1) to determine unlocked level.
+        apples_eaten = max(0, self.snake.length - 1)
+        new_level = 1
+        # Find highest level unlocked by apples_eaten
+        for lvl in range(MAX_LEVEL, 1, -1):
+            required = LEVEL_UNLOCK_SCORES.get(lvl, float('inf'))
+            if apples_eaten >= required:
+                new_level = lvl
+                break
+        self.level = new_level
+        self.speed = LEVELS[self.level]["speed"]
 
     def display_game_over(self):
         self.render_background()
@@ -195,6 +248,8 @@ class Game:
     def reset(self):
         self.snake = snake(self.surface, 1)
         self.apple = Apple(self.surface)
+        self.level = 1
+        self.speed = LEVELS[self.level]["speed"]
         
         
             
@@ -238,7 +293,7 @@ class Game:
                 self.reset()
 
             # self.play()
-            time.sleep(0.5)
+            time.sleep(self.speed)
         # while loop     end
 
 
@@ -246,7 +301,10 @@ class Game:
 
 
 if __name__ == "__main__":
-    game = Game()
+    parser = argparse.ArgumentParser(description='Run Snake game')
+    parser.add_argument('--start-level', type=int, default=1, help='Start at this level')
+    args = parser.parse_args()
+    game = Game(start_level=args.start_level)
     game.run()
 
 

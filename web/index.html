@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Game — Open Source Interface</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="#">Snake.Pygame</a>
+    <div class="nav-links">
+      <a href="#levels">Levels</a>
+      <a href="#run">Run</a>
+      <a href="#contribute">Contribute</a>
+      <button id="themeToggle" class="theme-btn" onclick="toggleTheme()">Light Mode</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">Open Source Snake Game</span>
+      <h1>Snake Game with a Web-style Interface</h1>
+      <p>View game levels, switch themes, and learn how to contribute to the open source project.</p>
+      <div class="buttons">
+        <a class="button primary" href="#run">Play Locally</a>
+        <a class="button secondary" href="../README.md">Read the Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="level-panel" id="levels">
+      <div class="section-header">
+        <div>
+          <h2>Game Levels</h2>
+          <p>Each level increases speed and challenge as you collect more apples.</p>
+        </div>
+        <span class="badge">10 Levels</span>
+      </div>
+
+      <div class="level-grid">
+        <article class="level-card level-1" data-level="1">
+          <span>Level 1</span>
+          <h3>Beginner</h3>
+          <p>Speed: 0.30</p>
+          <div class="level-actions">
+            <span class="level-status">Current</span>
+            <button class="level-btn" data-level="1">Play Level</button>
+            <button class="complete-btn" data-level="1">Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-2 locked" data-level="2">
+          <span>Level 2</span>
+          <h3>Easy</h3>
+          <p>Speed: 0.26</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="2" disabled>Locked</button>
+            <button class="complete-btn" data-level="2" disabled>Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-3 locked" data-level="3">
+          <span>Level 3</span>
+          <h3>Normal</h3>
+          <p>Speed: 0.22</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="3" disabled>Locked</button>
+            <button class="complete-btn" data-level="3" disabled>Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-4 locked" data-level="4">
+          <span>Level 4</span>
+          <h3>Hard</h3>
+          <p>Speed: 0.18</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="4" disabled>Locked</button>
+            <button class="complete-btn" data-level="4" disabled>Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-5 locked" data-level="5">
+          <span>Level 5</span>
+          <h3>Expert</h3>
+          <p>Speed: 0.15</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="5" disabled>Locked</button>
+            <button class="complete-btn" data-level="5" disabled>Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-6 locked" data-level="6">
+          <span>Level 6</span>
+          <h3>Master</h3>
+          <p>Speed: 0.12</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="6" disabled>Locked</button>
+            <button class="complete-btn" data-level="6" disabled>Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-7 locked" data-level="7">
+          <span>Level 7</span>
+          <h3>Legend</h3>
+          <p>Speed: 0.10</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="7" disabled>Locked</button>
+            <button class="complete-btn" data-level="7" disabled>Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-8 locked" data-level="8">
+          <span>Level 8</span>
+          <h3>Champion</h3>
+          <p>Speed: 0.09</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="8" disabled>Locked</button>
+            <button class="complete-btn" data-level="8" disabled>Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-9 locked" data-level="9">
+          <span>Level 9</span>
+          <h3>Ultimate</h3>
+          <p>Speed: 0.085</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="9" disabled>Locked</button>
+            <button class="complete-btn" data-level="9" disabled>Complete Level</button>
+          </div>
+        </article>
+        <article class="level-card level-10 locked" data-level="10">
+          <span>Level 10</span>
+          <h3>Insane</h3>
+          <p>Speed: 0.08</p>
+          <div class="level-actions">
+            <span class="level-status">Locked</span>
+            <button class="level-btn" data-level="10" disabled>Locked</button>
+            <button class="complete-btn" data-level="10" disabled>Complete Level</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="run">
+      <h2>How to Run the Game</h2>
+      <p class="notice">This game is built with Python and Pygame, so it runs on your computer instead of inside the browser.</p>
+      <ol>
+        <li>Install Python 3.8+ and Pygame.</li>
+        <li>Open the terminal in <code>Snake.Pygame/snakeGame</code>.</li>
+        <li>Run <code>python main.py</code>.</li>
+      </ol>
+      <p>If the game does not start, make sure your Python interpreter has the <code>pygame</code> package installed.</p>
+    </section>
+
+    <section id="contribute">
+      <h2>Contribution Guide</h2>
+      <p>We welcome contributions in several areas:</p>
+      <ul>
+        <li>Improve the game interface and graphics</li>
+        <li>Add new levels, sounds, or menus</li>
+        <li>Fix bugs or optimize game logic</li>
+        <li>Improve documentation and setup instructions</li>
+      </ul>
+      <p>To contribute:</p>
+      <ol>
+        <li>Fork the repository</li>
+        <li>Create a feature branch</li>
+        <li>Submit a pull request with a clear description</li>
+      </ol>
+    </section>
+
+    <section class="grid">
+      <article>
+        <h3>Feature Ideas</h3>
+        <p>Make the game more web-like by adding a title screen, settings panel, and level selector.</p>
+      </article>
+      <article>
+        <h3>Open Source Ready</h3>
+        <p>Use GitHub issues for bug reports and feature requests, then submit PRs to improve the code.</p>
+      </article>
+      <article>
+        <h3>Project Resources</h3>
+        <p>Keep assets in <code>snakeGame/resources</code> and store code in <code>snakeGame/main.py</code>.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with Pygame · Built for open source contributions</p>
+  </footer>
+
+  <script>
+    const maxLevel = 10;
+    let unlockedLevel = Number(localStorage.getItem('unlockedLevel') || '1');
+
+    function toggleTheme() {
+      const body = document.body;
+      const button = document.getElementById('themeToggle');
+      body.classList.toggle('light-mode');
+      button.textContent = body.classList.contains('light-mode') ? 'Dark Mode' : 'Light Mode';
+    }
+
+    function renderLevels() {
+      document.querySelectorAll('.level-card').forEach(card => {
+        const level = Number(card.dataset.level);
+        const playBtn = card.querySelector('.level-btn');
+        const completeBtn = card.querySelector('.complete-btn');
+        const status = card.querySelector('.level-status');
+
+        if (level < unlockedLevel) {
+          card.classList.remove('locked');
+          status.textContent = 'Completed';
+          playBtn.disabled = false;
+          playBtn.textContent = 'Play Again';
+          completeBtn.disabled = true;
+          completeBtn.textContent = 'Completed';
+        } else if (level === unlockedLevel) {
+          card.classList.remove('locked');
+          status.textContent = 'Current';
+          playBtn.disabled = false;
+          playBtn.textContent = 'Play Level';
+          completeBtn.disabled = false;
+          completeBtn.textContent = 'Complete Level';
+        } else {
+          card.classList.add('locked');
+          status.textContent = 'Locked';
+          playBtn.disabled = true;
+          playBtn.textContent = 'Locked';
+          completeBtn.disabled = true;
+          completeBtn.textContent = 'Locked';
+        }
+      });
+    }
+
+    function handleAction(event) {
+      const button = event.target;
+      if (!button.dataset.level) return;
+
+      const level = Number(button.dataset.level);
+      if (button.classList.contains('level-btn')) {
+        if (level <= unlockedLevel) {
+          // Try to launch the local game via the launcher server
+          fetch('/run-level', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ level })
+          })
+            .then(r => r.json())
+            .then(data => {
+              if (data && data.status === 'launched') {
+                alert(`Launched game for Level ${level}. Look for the game window.`);
+              } else {
+                window.location.hash = '#run';
+                alert(`Could not auto-launch. See Run instructions to start Level ${level} manually.`);
+              }
+            })
+            .catch(err => {
+              window.location.hash = '#run';
+              alert(`Auto-launch unavailable. Start the game manually: open Snake.Pygame/snakeGame and run python main.py --start-level ${level}`);
+            });
+        }
+      }
+
+      if (button.classList.contains('complete-btn') && level === unlockedLevel) {
+        unlockedLevel = Math.min(maxLevel, unlockedLevel + 1);
+        localStorage.setItem('unlockedLevel', unlockedLevel);
+        renderLevels();
+        alert(`Level ${level} complete! Level ${unlockedLevel} is now unlocked.`);
+      }
+    }
+
+    document.querySelectorAll('.level-actions button').forEach(button => {
+      button.addEventListener('click', handleAction);
+    });
+
+    renderLevels();
+  </script>
+</body>
+</html>
